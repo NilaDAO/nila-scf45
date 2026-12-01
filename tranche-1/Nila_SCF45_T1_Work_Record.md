@@ -1,6 +1,6 @@
 # Nila — SCF #45 Tranche 1 Work Record
 
-Nov 9, 2026 · @NilaDAO
+Nov 9, 2026, updated Dec 1, 2026 · @NilaDAO
 
 Nila runs on Stellar mainnet since 6 November 2026. In the first week 13 users moved from Polygon; the 10 members among them each had an active loan, repaid in full (₹249,726 principal) and closed before the move.
 

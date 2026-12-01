@@ -1,0 +1,13 @@
+{
+  "12": {
+    "customers": {
+      "toBeCreated":     {"first_name": "Anchortest Created",   "tax_id": "AAAPA0001A", "birth_date": "1990-01-01"},
+      "sendingClient":   {"first_name": "Anchortest Sending",   "tax_id": "AAAPA0002A", "birth_date": "1990-01-02"},
+      "receivingClient": {"first_name": "Anchortest Receiving", "tax_id": "AAAPA0003A", "birth_date": "1990-01-03"},
+      "toBeDeleted":     {"first_name": "Anchortest Deleted",   "tax_id": "AAAPA0004A", "birth_date": "1990-01-04"}
+    },
+    "createCustomer": "toBeCreated",
+    "deleteCustomer": "toBeDeleted",
+    "sameAccountDifferentMemos": ["sendingClient", "receivingClient"]
+  }
+}

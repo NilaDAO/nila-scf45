@@ -1,0 +1,153 @@
+SDF anchor-tests (@stellar/anchor-tests 0.6.22) against the trust's anchor on Stellar MAINNET, 1 Dec 2026 12:33Z–12:34Z
+Anchor: https://anchor.nila.land, nila-anchor tag anchor-v0.2.0 (commit 006a0ec: #9 membership checked at SEP-24 and the
+K1 accept, not at SEP-10; #8 LP after an identity check) + Anchor Platform 4.9.0, mainnet contracts and settings.
+Command: stellar-anchor-tests --home-domain https://anchor.nila.land --seps 1 10 12 24 --sep-config sep-config.json
+sep-config: four SEP-12 customers with the three K1 fields (name "Anchortest …", PAN, date of birth); no SEP-24 section.
+Result: 62 passed, 3 failed, 6 skipped (71).
+- 6 skipped: SEP-24 /transaction cases that need pre-made transactions in the config (as on testnet, 29 Nov).
+- 3 failed: SEP-10 "Account Signer Support" — the tool's testnet-only setup; the same three cases PASS on mainnet
+  by hand (below: a real mainnet account with three extra signers, setup tx ece65dbb…8ae).
+  Why the tool fails them: The suite creates each test account with TESTNET friendbot and sets its
+  signers and thresholds on TESTNET (helpers/horizon.js loadAccount defaults to testnet Horizon), then signs in at the
+  MAINNET anchor. On mainnet the account does not exist, and SEP-10 then accepts the master key only, so the anchor
+  answers as the spec requires for a non-existent account (200 for the master-signed low-weight case, 400 for
+  non-master signers). The same three tests passed against the same release on testnet (29 Nov:
+  docs/anchor-tests-2026-11-29-testnet.txt in nila-anchor, 65 passed / 0 failed / 6 skipped).
+Test customers created by this run: removed on the anchor server with scripts/purge_test_customers.py
+(--since 2026-12-01T12:33Z --until 2026-12-01T12:35Z).
+
+✔ SEP-1 › TOML Tests › the TOML file exists at ./well-known/stellar.toml
+✔ SEP-1 › TOML Tests › the file has a size less than 100KB
+✔ SEP-1 › TOML Tests › has a valid network passphrase
+✔ SEP-1 › TOML Tests › has a valid CURRENCIES section
+✔ SEP-1 › TOML Tests › all URLs are HTTPS and end without slashes
+✔ SEP-10 › TOML Tests › has a valid WEB_AUTH_ENDPOINT in the TOML file
+✔ SEP-10 › TOML Tests › has valid SIGNING_KEY
+✔ SEP-10 › GET /auth › returns a valid GET /auth response
+✔ SEP-10 › GET /auth › rejects requests with no 'account' parameter
+✔ SEP-10 › GET /auth › rejects requests with an invalid 'account' parameter
+✔ SEP-10 › POST /auth › returns a valid JWT
+✔ SEP-10 › POST /auth › accepts JSON requests
+✔ SEP-10 › POST /auth › fails with no 'transaction' key in the body
+✔ SEP-10 › POST /auth › fails if the challenge is not signed by the client
+✔ SEP-10 › POST /auth › fails if the 'transaction' value is invalid
+✔ SEP-10 › POST /auth › fails if the challenge is not signed by SIGNING_KEY
+✔ SEP-10 › POST /auth › fails if a challenge for a nonexistent account has extra client signatures
+✖ SEP-10 › Account Signer Support › fails if the challenge signature weight is less than the account's medium threshold
+  
+  Failure Type:
+  
+    unexpected status code
+    
+  Description:
+  
+    A 400 Bad Request is expected if the signature weight on the challenge is not greater than or equal to the account's medium threshold.
+    
+    Expected: 400
+    Received: 200
+    
+  Resource Links:
+  
+    SEP-10 Challenge Verification: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md#verification
+    
+✖ SEP-10 › Account Signer Support › succeeds with a signature from a non-master signer
+  
+  Failure Type:
+  
+    unexpected status code
+    
+  Description:
+  
+    200 Success is expected for valid requests
+    
+    Expected: 200
+    Received: 400
+    
+✔ SEP-10 › Account Signer Support › fails for challenges signed more than once by the same signer
+✖ SEP-10 › Account Signer Support › returns a token for challenges with sufficient signatures from multiple non-master signers
+  
+  Failure Type:
+  
+    unexpected status code
+    
+  Description:
+  
+    200 Success is expected for valid requests
+    
+    Expected: 200
+    Received: 400
+    
+✔ SEP-12 › TOML Tests › has KYC_SERVER attribute
+✔ SEP-12 › PUT /customer › requires a SEP-10 JWT
+✔ SEP-12 › PUT /customer › can create a customer
+✔ SEP-12 › PUT /customer › memos differentiate customers registered by the same account
+✔ SEP-12 › GET /customer › requires a SEP-10 JWT
+✔ SEP-12 › GET /customer › has a valid schema for a new customer
+✔ SEP-12 › GET /customer › can retrieve customer using 'id'
+✔ SEP-12 › GET /customer › can retrieve customer using SEP-10 token
+✔ SEP-12 › DELETE /customer › requires a SEP-10 JWT
+✔ SEP-12 › DELETE /customer › can delete a customer
+✔ SEP-24 › TOML Tests › has a valid transfer server URL
+✔ SEP-24 › /info › response is compliant with the schema
+✔ SEP-24 › /info › configured asset code is enabled for deposit
+✔ SEP-24 › /info › configured asset code is enabled for withdraw
+✔ SEP-24 › /deposit › requires a SEP-10 JWT for deposit
+✔ SEP-24 › /deposit › requires 'asset_code' parameter for deposit
+✔ SEP-24 › /deposit › rejects invalid 'account' parameter
+✔ SEP-24 › /deposit › rejects unsupported 'asset_code' parameter for deposit
+✔ SEP-24 › /deposit › returns a proper schema for valid deposit requests
+✔ SEP-24 › /withdraw › requires a SEP-10 JWT for withdraw
+✔ SEP-24 › /withdraw › requires 'asset_code' parameter for withdraw
+✔ SEP-24 › /withdraw › rejects unsupported 'asset_code' parameter for withdraw
+✔ SEP-24 › /withdraw › returns a proper schema for valid withdraw requests
+✔ SEP-24 › /transaction › requires a SEP-10 JWT on /transaction
+✔ SEP-24 › /transaction › has a record on /transaction after a deposit request
+✔ SEP-24 › /transaction › has a record on /transaction after a withdraw request
+✔ SEP-24 › /transaction › has proper 'incomplete' deposit transaction schema on /transaction
+❯ SEP-24 › /transaction › has proper 'pending_' deposit transaction schema on /transaction
+❯ SEP-24 › /transaction › has proper 'completed' deposit transaction schema on /transaction
+✔ SEP-24 › /transaction › has proper 'incomplete' withdraw transaction schema on /transaction
+❯ SEP-24 › /transaction › has proper 'pending_user_transfer_start' withdraw transaction schema on /transaction
+❯ SEP-24 › /transaction › has proper 'completed' withdraw transaction schema on /transaction
+❯ SEP-24 › /transaction › returns valid deposit transaction when using 'stellar_transaction_id' param
+❯ SEP-24 › /transaction › returns valid withdraw transaction when using 'stellar_transaction_id' param
+✔ SEP-24 › /transaction › has a valid 'more_info_url'
+✔ SEP-24 › /transaction › returns 404 for a nonexistent transaction 'id'
+✔ SEP-24 › /transaction › returns 404 for a nonexistent 'external_transaction_id'
+✔ SEP-24 › /transaction › returns 404 for a nonexistent 'stellar_transaction_id'
+✔ SEP-24 › /transactions › requires a SEP-10 JWT on /transactions
+✔ SEP-24 › /transactions › has a record on /transactions after a deposit request
+✔ SEP-24 › /transactions › has a record on /transactions after a withdraw request
+✔ SEP-24 › /transactions › has proper deposit transaction schema on /transactions
+✔ SEP-24 › /transactions › has proper withdraw transaction schema on /transactions
+✔ SEP-24 › /transactions › returns an empty list for accounts with no transactions
+✔ SEP-24 › /transactions › returns proper number of transactions when 'limit' parameter is given
+✔ SEP-24 › /transactions › transactions are returned in descending order of creation
+✔ SEP-24 › /transactions › returns proper transactions when 'no_older_than' parameter is given
+✔ SEP-24 › /transactions › only returns withdraw transactions when kind=withdrawal
+✔ SEP-24 › /transactions › only returns deposit transactions when kind=deposit
+✔ SEP-24 › /transactions › rejects requests with a bad 'asset_code' parameter
+
+Tests:       3 failed, 62 passed, 6 skipped, 71 total
+Time:        60.367s
+
+
+==== Hand check of the three SEP-10 multi-signer cases on MAINNET (same anchor, same release) ====
+Test account funded with 3 XLM by Nila's sponsor account and merged back after the check; script: Python stellar_sdk
+(read_challenge_transaction, then the client keys sign and POST the challenge).
+
+SEP-10 multi-signer hand check, mainnet, 2026-12-01 12:52Z
+Account GCP4SYJ2VC7PEI47OYXSHBJHQAGFXF5SLEPYOTR2UVFSWY2QRK2MTKRM: master weight 1, signer1 weight 2, signer2 weight 1, signer3 weight 1; thresholds low 1, medium 2, high 2
+WEB_AUTH_ENDPOINT https://anchor-api.nila.land/auth (web_auth_domain anchor-api.nila.land), home domain anchor.nila.land, SIGNING_KEY GDXTLWM2YFV6C7XIQ7TJU4JXIG4S7U4B3LFWBWVS46W2HVZ3TMXGGCUK
+Each challenge is checked to be signed by SIGNING_KEY for this home domain before it is signed by the client keys.
+
+PASS  fails if the challenge signature weight is less than the account's medium threshold
+      signed by master; expected 400, got 400 ({"error":"Signers with weight 1 do not meet threshold 2."})
+PASS  succeeds with a signature from a non-master signer
+      signed by signer1(w2); expected 200, got 200 (token issued)
+PASS  returns a token for challenges with sufficient signatures from multiple non-master signers
+      signed by signer2(w1) + signer3(w1); expected 200, got 200 (token issued)
+
+3/3 passed
+
+Test account merged back into the sponsor after the check (tx 19464855bc800c3cba4aff5fada736c0113e548cb509ffaec8d69739794aab46); it no longer exists.

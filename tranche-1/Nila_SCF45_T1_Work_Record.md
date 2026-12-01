@@ -18,7 +18,9 @@ Nila is live on Stellar mainnet since 6 November 2026: nine Soroban contracts, t
 
 **Panel review follow-up.** Repayment: the 30 July audit sheet listed 9 closed loans as partially repaid because it summed only the closing repayment event; the contract records earlier instalments without an event. Counting every payment into the loan contract shows all 9 repaid in full, principal plus interest ("Repayment reconciliation" below); no loan has ever defaulted, and the 10 loans closed on 4–8 November add to that record. Circle: T1 runs on Circle's native USDC on Stellar (LP deposits and the union treasury). Direct work with Circle starts in T2, when senior USDC from EVM chains enters through CCTP.
 
-**Not yet done.** SDF `anchor-tests` against the mainnet anchor; signed loan acceptances on Stellar (no loan drawn there yet); the key-rotation and key-loss runbook.
+**Done since the review (1 December).** SDF `anchor-tests` against the mainnet anchor, output published: [anchor-tests-mainnet-2026-12-01.txt](anchor-tests-mainnet-2026-12-01.txt) (below).
+
+**Not yet done.** Signed loan acceptances on Stellar (no loan drawn there yet); the key-rotation and key-loss runbook.
 
 ## Mainnet deployment (D)
 
@@ -116,7 +118,7 @@ The trust's anchor runs on mainnet since 6 November: Anchor Platform 4.9.0 plus 
 | 8 Nov 10:11 | LP Collect offer posted: ₹9,299 for USDC | [2d8dd233…](https://stellar.expert/explorer/public/tx/2d8dd2336d45fa6ae0f29cf3deffe089e0d95cf3183c567758f3d66faa3d53f5) |
 | 9 Nov 08:06–08:11 | Collect accepted by the union, rupees paid out at the desk and scanned; SEP-24 transaction completed | [5abd5e2b…](https://stellar.expert/explorer/public/tx/5abd5e2b5574e6669d3adae154ad3a897d60c186db8e4ca71e31df34e0cdda3c), [ce246ca1…](https://stellar.expert/explorer/public/tx/ce246ca103c7b860df42df984e109be01f18b6a5fcfe4eda92c993b03cf98041) |
 
-SDF's `anchor-tests` ran against the testnet anchor on 30 October: 64 of 86 pass with the membership gate opened for the test, 22 of 86 with it on. Not yet run against mainnet; the mainnet /sep38 endpoints return 403.
+SDF's `anchor-tests` (0.6.22, SEP-1, 10, 12, 24) ran against the **mainnet** anchor on 1 December 2026, release `anchor-v0.2.0`: 62 pass, 6 are skipped (SEP-24 transaction cases that need pre-made transactions), and 3 fail only because the tool builds its multi-signer test accounts on testnet. Those three SEP-10 cases (a signature below the medium threshold is refused; one or several non-master signers get a token) were then run by hand on mainnet with a real account and three extra signers: 3 of 3 pass. Full output, the setup and the hand check: [anchor-tests-mainnet-2026-12-01.txt](anchor-tests-mainnet-2026-12-01.txt); the config: [sep-config-2026-12-01.json](sep-config-2026-12-01.json). To pass, membership moved from SEP-10 to where something happens: `/auth` gives a token to any key that signs the challenge, and the union's members and leaders are checked at the SEP-24 swap and at the trust's ID check (K1). A token alone opens nothing that moves USDC or nIN. Before this release: testnet 30 October, 22 of 86 with the membership gate at SEP-10; testnet 29 November, 65 pass, 0 fail, 6 skipped. SEP-38 is part of Tranche 2.
 
 ## App, node and agent (B)
 
@@ -212,6 +214,8 @@ From award to mainnet took 50 days. Across six repositories that is 1,489 commit
 | --- | --- | --- |
 | 9 Nov | Trust admin becomes a 3-of-5 multisig in one transaction: four signers added, thresholds 3/3/3. Every admin call on the contracts now needs three of five signatures; the Ledger alone can no longer sign | Stellar, tx e291797c… |
 | 8 Nov | App 0.5.6 live: LP view for leaders, moved members' records loaded from IPFS by hash. First LP Collect offer on mainnet (₹9,299) | nila-pwa #39, #40; fx\_pool |
+| 1 Dec | SDF `anchor-tests` against the mainnet anchor (`anchor-v0.2.0`): 62 pass, 6 skipped, the 3 testnet-only multi-signer cases pass by hand on mainnet | nila-anchor #8–#9, this repository |
+| 29 Nov | Membership checked at the SEP-24 swap and K1 instead of SEP-10; `anchor-tests` on testnet: 65 pass, 0 fail | nila-anchor #9 |
 | 7–8 Nov | 9 members repay their Polygon loans at the desk, withdraw their investments and move to Stellar; leaders book them by cash scan | Polygon, Stellar |
 | 7 Nov | Anchor linked to fx\_pool; 2 LPs pass the trust's ID check; 132 USDC into the union treasury; union account handed to its 2-of-3; app and node releases for the move (chain re-read, fee bid, join by help QR, treasury in USDC) | nila-pwa #33–#38, nila-sensing #33–#34, nila-admin #3–#6 |
 | 6 Nov | Nine contracts and the nIN SAC deployed to mainnet; union admitted, leaders, settings and machine rates set; node and agent 0.5.0 on Akash; union account changed to 2-of-3 | nila-soroban `mainnet-2026-11-06`, nila-sensing `mainnet-2026-11-06c` |

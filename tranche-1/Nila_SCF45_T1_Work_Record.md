@@ -156,6 +156,19 @@ Thirteen acceptances are on mainnet, by ten borrowers (nine members and one lead
 | 12 | 6 Dec 18:08 | member | 104 | [`CBXE…4YDB`](https://stellar.expert/explorer/public/contract/CBXEETRTUM2B23W5KKUQPXLNAXCFWJHCBF2VG4J5R2JZWGUOR7SU4YDB) | ₹22,700 | member account + leader | [61cf6947…](https://stellar.expert/explorer/public/tx/61cf694728c25494ec4d4f291032acf184f56c39da114eebe3ed086b16ac5ee8) |
 | 13 | 6 Dec 18:10 | member | 104 | [`CBXE…4YDB`](https://stellar.expert/explorer/public/contract/CBXEETRTUM2B23W5KKUQPXLNAXCFWJHCBF2VG4J5R2JZWGUOR7SU4YDB) | ₹14,154 | member account + leader | [ffa7b7ed…](https://stellar.expert/explorer/public/tx/ffa7b7ed6982ee0df66dbf1723eed53155d076b53d1846a0ddc46c3b29f27974) |
 
+**One acceptance per borrower** (the first of each, full transaction hash):
+
+1. Land title 72 (member): [`2224396103e949ab29a22ab49f4c5d8523e660fc023fbd4d4354e3ea0de55dd9`](https://stellar.expert/explorer/public/tx/2224396103e949ab29a22ab49f4c5d8523e660fc023fbd4d4354e3ea0de55dd9)
+2. Land title 85 (member): [`3fd38ab0d297d26649550431f51f3d82d164f8c02db80615e380600972f0955b`](https://stellar.expert/explorer/public/tx/3fd38ab0d297d26649550431f51f3d82d164f8c02db80615e380600972f0955b)
+3. Land title 94 (member): [`987189bfda5774720b6d009872b733e3d3887c9603349ea12267180aadc3dab5`](https://stellar.expert/explorer/public/tx/987189bfda5774720b6d009872b733e3d3887c9603349ea12267180aadc3dab5)
+4. Land title 93 (member): [`6a2094ebda426324472f45bd7ec46408e98d53981c3671506a8da59305d6e7b0`](https://stellar.expert/explorer/public/tx/6a2094ebda426324472f45bd7ec46408e98d53981c3671506a8da59305d6e7b0)
+5. Land title 3 (member): [`79b63564efc1bd7c0689e69f41762b85cd410ac1d730640c7a201e66ba5ed232`](https://stellar.expert/explorer/public/tx/79b63564efc1bd7c0689e69f41762b85cd410ac1d730640c7a201e66ba5ed232)
+6. Land title 100 (member): [`d558c88af68d3ee639b81abc10644c7fb9bef891a3c56eeb3434947fc6a3facd`](https://stellar.expert/explorer/public/tx/d558c88af68d3ee639b81abc10644c7fb9bef891a3c56eeb3434947fc6a3facd)
+7. Land title 99 (leader, own land): [`9ca17f2fdc315d97443419c0ccd27a4fc70ac8107bcee7ff2afe5e2a96ec8f78`](https://stellar.expert/explorer/public/tx/9ca17f2fdc315d97443419c0ccd27a4fc70ac8107bcee7ff2afe5e2a96ec8f78)
+8. Land title 103 (member): [`61296b85db7c8f54ba4f64d2eb0cdb8446ed249a7f8b4882c5e7767e17fdeadb`](https://stellar.expert/explorer/public/tx/61296b85db7c8f54ba4f64d2eb0cdb8446ed249a7f8b4882c5e7767e17fdeadb)
+9. Land title 106 (member): [`566c8c13d6061b1d4d1d8481582dd80154ffacf09c2d248c392ab2563a738da5`](https://stellar.expert/explorer/public/tx/566c8c13d6061b1d4d1d8481582dd80154ffacf09c2d248c392ab2563a738da5)
+10. Land title 104 (member): [`61cf694728c25494ec4d4f291032acf184f56c39da114eebe3ed086b16ac5ee8`](https://stellar.expert/explorer/public/tx/61cf694728c25494ec4d4f291032acf184f56c39da114eebe3ed086b16ac5ee8)
+
 Re-run: the `loan_drawn` events of fund_core (`CAJ2JJLZJ3QDV3BFYP5IH2SO3GYTIW7NLK2MK5YFUNXFDQ6T3ZOCQGZJ`) at [indexer.nila.land/events?contract=CAJ2…QGZJ&name=loan_drawn](https://indexer.nila.land/events?contract=CAJ2JJLZJ3QDV3BFYP5IH2SO3GYTIW7NLK2MK5YFUNXFDQ6T3ZOCQGZJ&name=loan_drawn). The windows of season 1 stay open to 31 December.
 
 ## Key custody (C)

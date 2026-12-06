@@ -1,6 +1,6 @@
 # Nila — SCF #45 Tranche 1 Work Record
 
-Nov 9, 2026, updated Dec 1, 2026 · @NilaDAO
+Nov 9, 2026, updated Dec 6, 2026 · @NilaDAO
 
 Nila runs on Stellar mainnet since 6 November 2026. In the first week 13 users moved from Polygon; the 10 members among them each had an active loan, repaid in full (₹249,726 principal) and closed before the move.
 
@@ -18,9 +18,11 @@ Nila is live on Stellar mainnet since 6 November 2026: nine Soroban contracts, t
 
 **Panel review follow-up.** Repayment: the 30 July audit sheet listed 9 closed loans as partially repaid because it summed only the closing repayment event; the contract records earlier instalments without an event. Counting every payment into the loan contract shows all 9 repaid in full, principal plus interest ("Repayment reconciliation" below); no loan has ever defaulted, and the 10 loans closed on 4–8 November add to that record. Circle: T1 runs on Circle's native USDC on Stellar (LP deposits and the union treasury). Direct work with Circle starts in T2, when senior USDC from EVM chains enters through CCTP.
 
-**Done since the review (1 December).** SDF `anchor-tests` against the mainnet anchor, output published: [anchor-tests-mainnet-2026-12-01.txt](anchor-tests-mainnet-2026-12-01.txt) (below).
+**Done since the review (1 December).** SDF `anchor-tests` against the mainnet anchor pass: 65 of 65 run cases (62 by the tool, the 3 testnet-only multi-signer cases by hand on mainnet), 0 fail, 6 skipped. Output published: [anchor-tests-mainnet-2026-12-01.txt](anchor-tests-mainnet-2026-12-01.txt) (below).
 
-**Not yet done.** Signed loan acceptances on Stellar (no loan drawn there yet); the key-rotation and key-loss runbook.
+**Done since the review (6 December).** Signed loan acceptances on Stellar: 13, by 10 borrowers (9 members and 1 leader), mapped to their land titles ("Signed loan acceptances on Stellar" below).
+
+**Not yet done.** The key-rotation and key-loss runbook.
 
 ## Mainnet deployment (D)
 
@@ -131,6 +133,30 @@ The app, the node and the agent run against Stellar mainnet since 6 November. Th
 | Agent | Akash, beside the node | image `sensing_agent_v0.5.0`, same tag | satellite field borders and crop stage (sowing, harvest) per field; feeds crop plans and the harvest date that sets repayment |
 
 Work done by each on mainnet so far: the node's sponsor made 12 of the 14 smart accounts and funded the leaders; the attester wrote 13 land titles and the rate fix. The leaders made 11 cash-scan bookings and 3 treasury deposits from the app.
+
+## Signed loan acceptances on Stellar (B)
+
+A loan on Stellar is drawn against the member's crop agreement: the crop plan is accepted, the union attests the crop on chain (`fund_core.attest_food_token`), and inside that crop's draw window the member accepts the loan with `fund_core.draw_loan`, which requires the member's own smart account to authorise it (`require_auth`). At the union office the member opens a short session on her account with her help QR and a leader co-signs; a self-mode member signs alone on her own phone. Season 1 draw windows opened on 4 December 2026.
+
+Thirteen acceptances are on mainnet, by ten borrowers (nine members and one leader with her own land), ₹151,654 in total; three borrowers took up two crop agreements each. Each transaction carries the borrower's account authorisation; check it under "Authorization" on stellar.expert. The member column is the land title on Stellar (`land_title`); names are kept off the public record.
+
+| # | Date (UTC) | Borrower | Land title | Account | Cash | Signed by | Transaction |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 4 Dec 06:18 | member | 72 | [`CA4L…4SH5`](https://stellar.expert/explorer/public/contract/CA4LEIZL53NTNKHWH5HKH526ILSA2UDMA66EVVHFEF2XUZISBGAK4SH5) | ₹8,100 | member account + leader | [22243961…](https://stellar.expert/explorer/public/tx/2224396103e949ab29a22ab49f4c5d8523e660fc023fbd4d4354e3ea0de55dd9) |
+| 2 | 4 Dec 13:22 | member | 85 | [`CB6S…F2ZF`](https://stellar.expert/explorer/public/contract/CB6ST6PVNVM44GWEL3UWM5UBXJFLQJOYCSH2TCFO5XSUNHE3CYDRF2ZF) | ₹9,450 | member account + leader | [3fd38ab0…](https://stellar.expert/explorer/public/tx/3fd38ab0d297d26649550431f51f3d82d164f8c02db80615e380600972f0955b) |
+| 3 | 4 Dec 14:16 | member | 85 | [`CB6S…F2ZF`](https://stellar.expert/explorer/public/contract/CB6ST6PVNVM44GWEL3UWM5UBXJFLQJOYCSH2TCFO5XSUNHE3CYDRF2ZF) | ₹9,800 | member account + leader | [5ee5a9e0…](https://stellar.expert/explorer/public/tx/5ee5a9e04c58d6ad4241c983c081cc519143c71d1cc0f5759a0ea765b87f089d) |
+| 4 | 5 Dec 05:45 | member | 94 | [`CCU2…ZG23`](https://stellar.expert/explorer/public/contract/CCU2UHUCN636D7B6KVLMKNQHB3UUPQDR24BWJ6HZCGZKP6GRB7ZPZG23) | ₹9,900 | member account + leader | [987189bf…](https://stellar.expert/explorer/public/tx/987189bfda5774720b6d009872b733e3d3887c9603349ea12267180aadc3dab5) |
+| 5 | 5 Dec 05:55 | member | 93 | [`CA7P…E5U7`](https://stellar.expert/explorer/public/contract/CA7PIQ5OPY5LNWAKRKOOXSSPNR5YEXGSNJJ4SO2SN67IKCIQZYK7E5U7) | ₹7,700 | member account + leader | [6a2094eb…](https://stellar.expert/explorer/public/tx/6a2094ebda426324472f45bd7ec46408e98d53981c3671506a8da59305d6e7b0) |
+| 6 | 5 Dec 06:55 | member | 3 | [`CD4U…HTYY`](https://stellar.expert/explorer/public/contract/CD4UAOI4NI3CBTFBW3K2ZHKBABL6BREVZUYAGDTDIVWU7FIIAWYAHTYY) | ₹9,500 | member account + leader | [79b63564…](https://stellar.expert/explorer/public/tx/79b63564efc1bd7c0689e69f41762b85cd410ac1d730640c7a201e66ba5ed232) |
+| 7 | 5 Dec 15:36 | member | 100 | [`CACV…TPTO`](https://stellar.expert/explorer/public/contract/CACVRSTLGPZZDUWR4FSF76SGQ3HX3EFP2LXAI2VEP2Z4EGAWGYUOTPTO) | ₹9,850 | member account + leader | [d558c88a…](https://stellar.expert/explorer/public/tx/d558c88af68d3ee639b81abc10644c7fb9bef891a3c56eeb3434947fc6a3facd) |
+| 8 | 5 Dec 16:07 | leader (own crop) | 99 | [`CBHL…L2Y5`](https://stellar.expert/explorer/public/contract/CBHLCHPFNZ3AMSZRTKSV3VQHTTQGDDWKF7FYOZU2ZT6PBHCR3S7RL2Y5) | ₹9,800 | leader account alone (self mode) | [9ca17f2f…](https://stellar.expert/explorer/public/tx/9ca17f2fdc315d97443419c0ccd27a4fc70ac8107bcee7ff2afe5e2a96ec8f78) |
+| 9 | 6 Dec 07:13 | member | 103 | [`CD74…G3HE`](https://stellar.expert/explorer/public/contract/CD74SUYDYNW6IO7GWWNFQJNWKDWFMH2FNXHALJ6GANN5TQNJBJPMG3HE) | ₹9,850 | member account + leader | [61296b85…](https://stellar.expert/explorer/public/tx/61296b85db7c8f54ba4f64d2eb0cdb8446ed249a7f8b4882c5e7767e17fdeadb) |
+| 10 | 6 Dec 18:05 | member | 106 | [`CDLZ…ONWM`](https://stellar.expert/explorer/public/contract/CDLZIVB3OFQOPBFPQNSVIYK6PFIEKAY2EVL24YJEMM2YT2KU7WFHONWM) | ₹17,250 | member account + leader | [566c8c13…](https://stellar.expert/explorer/public/tx/566c8c13d6061b1d4d1d8481582dd80154ffacf09c2d248c392ab2563a738da5) |
+| 11 | 6 Dec 18:06 | member | 106 | [`CDLZ…ONWM`](https://stellar.expert/explorer/public/contract/CDLZIVB3OFQOPBFPQNSVIYK6PFIEKAY2EVL24YJEMM2YT2KU7WFHONWM) | ₹13,600 | member account + leader | [693f306a…](https://stellar.expert/explorer/public/tx/693f306a5e92b27a5e46a62cd650d3ce0153be170f66fd6df7767092aaaa859d) |
+| 12 | 6 Dec 18:08 | member | 104 | [`CBXE…4YDB`](https://stellar.expert/explorer/public/contract/CBXEETRTUM2B23W5KKUQPXLNAXCFWJHCBF2VG4J5R2JZWGUOR7SU4YDB) | ₹22,700 | member account + leader | [61cf6947…](https://stellar.expert/explorer/public/tx/61cf694728c25494ec4d4f291032acf184f56c39da114eebe3ed086b16ac5ee8) |
+| 13 | 6 Dec 18:10 | member | 104 | [`CBXE…4YDB`](https://stellar.expert/explorer/public/contract/CBXEETRTUM2B23W5KKUQPXLNAXCFWJHCBF2VG4J5R2JZWGUOR7SU4YDB) | ₹14,154 | member account + leader | [ffa7b7ed…](https://stellar.expert/explorer/public/tx/ffa7b7ed6982ee0df66dbf1723eed53155d076b53d1846a0ddc46c3b29f27974) |
+
+Re-run: the `loan_drawn` events of fund_core (`CAJ2JJLZJ3QDV3BFYP5IH2SO3GYTIW7NLK2MK5YFUNXFDQ6T3ZOCQGZJ`) at [indexer.nila.land/events?contract=CAJ2…QGZJ&name=loan_drawn](https://indexer.nila.land/events?contract=CAJ2JJLZJ3QDV3BFYP5IH2SO3GYTIW7NLK2MK5YFUNXFDQ6T3ZOCQGZJ&name=loan_drawn). The windows of season 1 stay open to 31 December.
 
 ## Key custody (C)
 

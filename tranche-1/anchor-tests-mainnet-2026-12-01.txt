@@ -1,3 +1,5 @@
+RESULT ON MAINNET: PASS — 65 of 65 run cases pass (62 by the tool + the 3 SEP-10 multi-signer cases by hand on mainnet, below), 0 fail, 6 skipped.
+
 SDF anchor-tests (@stellar/anchor-tests 0.6.22) against the trust's anchor on Stellar MAINNET, 1 Dec 2026 12:33Z–12:34Z
 Anchor: https://anchor.nila.land, nila-anchor tag anchor-v0.2.0 (commit 006a0ec: #9 membership checked at SEP-24 and the
 K1 accept, not at SEP-10; #8 LP after an identity check) + Anchor Platform 4.9.0, mainnet contracts and settings.

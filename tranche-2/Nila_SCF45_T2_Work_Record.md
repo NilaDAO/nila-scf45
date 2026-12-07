@@ -1,0 +1,88 @@
+# Nila — SCF #45 Tranche 2 Work Record
+
+DRAFT, 7 December 2026 · @NilaDAO · gaps marked **OPEN**
+
+## Summary
+
+**A — USDC from EVM chains by CCTP.** **OPEN.** nila.land/invest is built and moves an investor's USDC from Polygon to their own Stellar account by Circle's CCTP V2. It burns with `depositForBurnWithHook` to domain 27, addressed to Circle's `CctpForwarder` (`CBZL2…DF5T`), and finishes with `mint_and_forward` on Stellar, signed in the investor's wallet. No Nila server is involved. The senior-capital entry path is written end to end: [SENIOR_GUARANTEE_POOL.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/SENIOR_GUARANTEE_POOL.md). The mainnet transfer and its hashes come with the first senior deposit (planned ≈ 4,740 USDC). Burn, mint and deposit hashes: OPEN.
+
+**B — Tranches, Reflector, SEP-38.** Junior and senior run on mainnet; senior is a guarantee pool (23 November). fx_pool prices mint and redemption off Reflector since 27 November, with a 15-minute staleness guard, a 3 % circuit breaker, and the attester's FBIL fix only as fallback. SEP-38 `/info` and `/prices` are built from fx_pool's rate; deploy: OPEN. Polygon book on Stellar: OPEN. A mint and a redemption traced to a Reflector entry: OPEN.
+
+**C — Ramp safety.** On-chain dispute path for cash offers (`fx_pool.dispute_offer`, `resolve_dispute` by the union's 2-of-3 board). Escrows expire after 7 days. `max_scan` raised to ₹5,00,000 by the trust's 3-of-5. 48-hour upgrade timelock on every contract since 6 November. A full SEP-24 withdrawal was completed on 9 November (T1 record).
+
+**D — Threat model and monitoring.** [THREAT_MODEL.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/THREAT_MODEL.md), [ALERTS.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/ALERTS.md) (rules live at indexer.nila.land), and [EVENT_SCHEMA.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/EVENT_SCHEMA.md). The event indexer at indexer.nila.land keeps every Nila contract event past the RPC's 7 days, plus the full Polygon history.
+
+**E — One chain down.** The app was checked with Polygon or Stellar refused or hanging (7 December, demo mirror of mainnet). One bug was found and fixed: a Stellar title holder waited on Polygon. One known limit remains: with Stellar refused, Assets does not name the failed read. Fix release: OPEN.
+
+**Window 2.** 13 crop loans drawn on Stellar mainnet from 4 to 6 December: ₹151,654 cash to 10 borrowers.
+
+## Contract upgrades and settings on mainnet
+
+Each upgrade was proposed by the trust's 3-of-5 and executed after the 48-hour timelock.
+
+| Contract | Applied (UTC) | Wasm | Tx |
+| --- | --- | --- | --- |
+| fund_core | 2026-11-23 08:35 | `c34abb996465…` | [559e7843…](https://stellar.expert/explorer/public/tx/559e7843a89743c57c2de90cf2b0716e14b64ee6ee78c9e328ac12c2821991ba) |
+| fund_core | 2026-11-27 15:36 | `be7731fdd4ce…` | [66c62f5e…](https://stellar.expert/explorer/public/tx/66c62f5e4b8145901421147f60d2d8b7b57641837f0cf40dd565f6a509bfe69e) |
+| fx_pool | 2026-11-27 15:39 | `e421405c39bb…` | [735be692…](https://stellar.expert/explorer/public/tx/735be69271d3e56327448d246b8dac27d3937993006c4eac5dce921415a20551) |
+| senior | 2026-11-27 15:42 | `11079921e11f…` | [7b63ceca…](https://stellar.expert/explorer/public/tx/7b63ceca4f740037b3295383a1bde8e2866e7f4cafb7a91e9adee37bfa096d02) |
+
+| Setting | When (UTC) | Value | Tx |
+| --- | --- | --- | --- |
+| `fx_pool.set_reflector` | 2026-11-27 15:46 | Reflector FX oracle `CBKGP…CJZC` | [d4ae5d32…](https://stellar.expert/explorer/public/tx/d4ae5d3254e3651e53d47b2a485f8b65c9abcdf1b86b86bfad3724f294e7476d) |
+| `fx_pool.set_max_scan` | 2026-11-27 15:49 | ₹5,00,000 | [aa623395…](https://stellar.expert/explorer/public/tx/aa62339555f5ca0fad52d91dec3ffcc9d404a7d399b8f15ee6a39e11a8d236f0) |
+
+## Window 2: crop loans drawn on Stellar
+
+| Drawn (UTC) | Borrower (smart account) | Cash | Tx |
+| --- | --- | --- | --- |
+| 2026-12-04 06:18 | `CA4LE…4SH5` | ₹8,100 | [22243961…](https://stellar.expert/explorer/public/tx/2224396103e949ab29a22ab49f4c5d8523e660fc023fbd4d4354e3ea0de55dd9) |
+| 2026-12-04 13:22 | `CB6ST…F2ZF` | ₹9,450 | [3fd38ab0…](https://stellar.expert/explorer/public/tx/3fd38ab0d297d26649550431f51f3d82d164f8c02db80615e380600972f0955b) |
+| 2026-12-04 14:16 | `CB6ST…F2ZF` | ₹9,800 | [5ee5a9e0…](https://stellar.expert/explorer/public/tx/5ee5a9e04c58d6ad4241c983c081cc519143c71d1cc0f5759a0ea765b87f089d) |
+| 2026-12-05 05:45 | `CCU2U…ZG23` | ₹9,900 | [987189bf…](https://stellar.expert/explorer/public/tx/987189bfda5774720b6d009872b733e3d3887c9603349ea12267180aadc3dab5) |
+| 2026-12-05 05:55 | `CA7PI…E5U7` | ₹7,700 | [6a2094eb…](https://stellar.expert/explorer/public/tx/6a2094ebda426324472f45bd7ec46408e98d53981c3671506a8da59305d6e7b0) |
+| 2026-12-05 06:55 | `CD4UA…HTYY` | ₹9,500 | [79b63564…](https://stellar.expert/explorer/public/tx/79b63564efc1bd7c0689e69f41762b85cd410ac1d730640c7a201e66ba5ed232) |
+| 2026-12-05 15:36 | `CACVR…TPTO` | ₹9,850 | [d558c88a…](https://stellar.expert/explorer/public/tx/d558c88af68d3ee639b81abc10644c7fb9bef891a3c56eeb3434947fc6a3facd) |
+| 2026-12-05 16:07 | `CBHLC…L2Y5` | ₹9,800 | [9ca17f2f…](https://stellar.expert/explorer/public/tx/9ca17f2fdc315d97443419c0ccd27a4fc70ac8107bcee7ff2afe5e2a96ec8f78) |
+| 2026-12-06 07:13 | `CD74S…G3HE` | ₹9,850 | [61296b85…](https://stellar.expert/explorer/public/tx/61296b85db7c8f54ba4f64d2eb0cdb8446ed249a7f8b4882c5e7767e17fdeadb) |
+| 2026-12-06 18:05 | `CDLZI…ONWM` | ₹17,250 | [566c8c13…](https://stellar.expert/explorer/public/tx/566c8c13d6061b1d4d1d8481582dd80154ffacf09c2d248c392ab2563a738da5) |
+| 2026-12-06 18:06 | `CDLZI…ONWM` | ₹13,600 | [693f306a…](https://stellar.expert/explorer/public/tx/693f306a5e92b27a5e46a62cd650d3ce0153be170f66fd6df7767092aaaa859d) |
+| 2026-12-06 18:08 | `CBXEE…4YDB` | ₹22,700 | [61cf6947…](https://stellar.expert/explorer/public/tx/61cf694728c25494ec4d4f291032acf184f56c39da114eebe3ed086b16ac5ee8) |
+| 2026-12-06 18:10 | `CBXEE…4YDB` | ₹14,154 | [ffa7b7ed…](https://stellar.expert/explorer/public/tx/ffa7b7ed6982ee0df66dbf1723eed53155d076b53d1846a0ddc46c3b29f27974) |
+
+Total ₹151,654. Every loan draws against an attested crop agreement (food token) in its crop-calendar window.
+
+## Commitments
+
+| # | Commitment | Status | Evidence |
+| --- | --- | --- | --- |
+| 1, 3 | USDC EVM → Stellar by CCTP; a completed mainnet transfer | Built (nila.land/invest); transfer OPEN | burn · mint · deposit: OPEN |
+| 2 | Senior-capital entry path | Done | [SENIOR_GUARANTEE_POOL.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/SENIOR_GUARANTEE_POOL.md) |
+| 7 | Junior-first funding and refill | Built and tested; refill shows from the first repayments (Feb 2027) | upgrade rehearsal S3 |
+| 8 | Reflector rate, staleness guard, fix override | Done | [d4ae5d32…](https://stellar.expert/explorer/public/tx/d4ae5d3254e3651e53d47b2a485f8b65c9abcdf1b86b86bfad3724f294e7476d) |
+| 9 | SEP-38 quotes from Reflector | Built; deploy OPEN | nila-anchor PR #11 |
+| 10 | Polygon book on Stellar | Changed (see below); OPEN | OPEN |
+| 11 | Mint and redemption traced to Reflector | OPEN | OPEN |
+| 16 | Board dispute path | Done (27 Nov upgrade) | `fx_pool.dispute_offer` / `resolve_dispute` |
+| 17 | Per-transaction cap raised | Done: ₹5,00,000 | [aa623395…](https://stellar.expert/explorer/public/tx/aa62339555f5ca0fad52d91dec3ffcc9d404a7d399b8f15ee6a39e11a8d236f0) |
+| 22 | Threat model | Done | [THREAT_MODEL.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/THREAT_MODEL.md) |
+| 23, 24 | Monitoring and alert rules | Done | indexer.nila.land, [ALERTS.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/ALERTS.md) |
+| 25, 26 | Both-chain views degrade gracefully | Checked; one fix to release (OPEN) | chain-down run, 7 Dec |
+| 27 | Event schema and indexer | Done | [EVENT_SCHEMA.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/EVENT_SCHEMA.md), indexer.nila.land |
+| 28 | Second disbursement window | Done: 13 loans | table above |
+
+## Changes from the proposal
+
+1. **Handlers and the treasury tier (rows 12–15, 20)** became LP positions (31 October). No handler holds member cash. The union's USDC backs every Bring. Offers have no expiry, so a "treasury tier on timeout" no longer exists.
+2. **The ₹10,000 per-loan limit (row 17)** is kept by the crop plan and the union agreement, not by code. `max_scan` caps a cash scan, now ₹5,00,000.
+3. **The timelock (row 18)** has been on since 6 November, not from T2.
+4. **Senior is a guarantee pool (23 November).** It never lends; it stands behind the voucher part of a default and earns the guarantee fees. So a tranche-by-tranche replay of Polygon's senior lending (row 10) no longer applies. Instead, the Polygon book moves for real: the members' book is already on Stellar, and the senior book arrives as USDC by CCTP (rows 1 and 3) and into junior.
+5. **CCTP mints into the investor's own account** through Circle's forwarder. The senior deposit is a second, separate call by the investor.
+6. **Assist-mode members** hold a device key, not a Privy wallet. Privy is only for leaders and self-mode members.
+
+## Open before submission
+
+- The CCTP transfer and the senior deposit (rows 1, 3, 10): needs the investor's Ledger account, `set_investor` and `set_cap` (3-of-5), and the senior split upgrade (nila-soroban PR #32).
+- SEP-38 deploy (row 9): merge nila-anchor PR #11, then redeploy the anchor.
+- A mint and a redemption at the Reflector rate (row 11): one LP Bring and one Collect, traced the same day (`scripts/reflector_trace.py`).
+- Release the one-chain-down fix (rows 25–26).

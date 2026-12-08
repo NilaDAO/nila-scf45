@@ -60,14 +60,14 @@ Total ₹151,654. Every loan draws against an attested crop agreement (food toke
 | 2 | Senior-capital entry path | Done | [SENIOR_GUARANTEE_POOL.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/SENIOR_GUARANTEE_POOL.md) |
 | 7 | Junior-first funding and refill | Built and tested; refill shows from the first repayments (Feb 2027) | upgrade rehearsal S3 |
 | 8 | Reflector rate, staleness guard, fix override | Done | [d4ae5d32…](https://stellar.expert/explorer/public/tx/d4ae5d3254e3651e53d47b2a485f8b65c9abcdf1b86b86bfad3724f294e7476d) |
-| 9 | SEP-38 quotes from Reflector | Built; deploy OPEN | nila-anchor PR #11 |
+| 9 | SEP-38 quotes from Reflector | Built, merged (nila-anchor PR #11); anchor redeploy OPEN | nila-anchor PR #11 |
 | 10 | Polygon book on Stellar | Changed (see below); OPEN | OPEN |
 | 11 | Mint and redemption traced to Reflector | OPEN | OPEN |
 | 16 | Board dispute path | Done (27 Nov upgrade) | `fx_pool.dispute_offer` / `resolve_dispute` |
 | 17 | Per-transaction cap raised | Done: ₹5,00,000 | [aa623395…](https://stellar.expert/explorer/public/tx/aa62339555f5ca0fad52d91dec3ffcc9d404a7d399b8f15ee6a39e11a8d236f0) |
 | 22 | Threat model | Done | [THREAT_MODEL.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/THREAT_MODEL.md) |
 | 23, 24 | Monitoring and alert rules | Done | indexer.nila.land, [ALERTS.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/ALERTS.md) |
-| 25, 26 | Both-chain views degrade gracefully | Checked; one fix to release (OPEN) | chain-down run, 7 Dec |
+| 25, 26 | Both-chain views degrade gracefully | Checked; two fixes to release (OPEN) | chain-down run, 7 Dec |
 | 27 | Event schema and indexer | Done | [EVENT_SCHEMA.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/EVENT_SCHEMA.md), indexer.nila.land |
 | 28 | Second disbursement window | Done: 13 loans | table above |
 
@@ -83,6 +83,6 @@ Total ₹151,654. Every loan draws against an attested crop agreement (food toke
 ## Open before submission
 
 - The CCTP transfer and the senior deposit (rows 1, 3, 10): needs the investor's Ledger account, `set_investor` and `set_cap` (3-of-5).
-- SEP-38 deploy (row 9): merge nila-anchor PR #11, then redeploy the anchor.
+- SEP-38 deploy (row 9): PR #11 merged 8 Dec; redeploy the anchor.
 - A mint and a redemption at the Reflector rate (row 11): one LP Bring and one Collect, traced the same day (`scripts/reflector_trace.py`).
 - Release the one-chain-down fix (rows 25–26).

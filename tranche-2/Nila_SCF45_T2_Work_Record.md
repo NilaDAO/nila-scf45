@@ -6,7 +6,7 @@ DRAFT, 7 December 2026 · @NilaDAO · gaps marked **OPEN**
 
 **A — USDC from EVM chains by CCTP.** **Done (8 December).** nila.land/unions moves an investor's USDC from Polygon to their own Stellar account by Circle's CCTP V2. It burns with `depositForBurnWithHook` to domain 27, addressed to Circle's `CctpForwarder` (`CBZL2…DF5T`), and finishes with `mint_and_forward` on Stellar, signed in the investor's wallet. A Ledger cannot sign that call (too large), so the page then sends it from a one-time key the Ledger funds with 3 XLM and merges back; the USDC still goes only to the account named at the burn. No Nila server is involved. The senior-capital entry path is written end to end: [SENIOR_GUARANTEE_POOL.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/SENIOR_GUARANTEE_POOL.md). Two mainnet transfers on 8 December, Polygon → Stellar, fee 0: 0.25 USDC (burn [0x82492659…](https://polygonscan.com/tx/0x824926596f6dcb0a223d3dc5e1dbb3969f430316535f30b3013e33359f05e2dd), mint [88e3c6bf48…](https://stellar.expert/explorer/public/tx/88e3c6bf488d1e7c9a8ccc4835e595d9ed8f1d63f45ba79a551b29bb22f9407e)) and 1 USDC (burn [0x5916b409…](https://polygonscan.com/tx/0x5916b40938db699147547b61ae474a9392d06fb146e980e86380163c55f4e4f1), mint [8981784b68…](https://stellar.expert/explorer/public/tx/8981784b680eab0380b50f6ff2a191a6fa7dadd421fe01082849525b9a3f04eb)). The investor was accepted on senior (`set_investor`, offshore) and the cap set to 5,000 USDC by the trust's 3-of-5; the first senior deposit, 1 USDC, is [561fb34008…](https://stellar.expert/explorer/public/tx/561fb3400872efd8b35347ce595e0a2a4faf958793d8fff795c06060822faabb).
 
-**B — Tranches, Reflector, SEP-38.** Junior and senior run on mainnet; senior is a guarantee pool (23 November). fx_pool prices mint and redemption off Reflector since 27 November, with a 15-minute staleness guard, a 3 % circuit breaker, and the attester's FBIL fix only as fallback. SEP-38 `/info` and `/prices` are built from fx_pool's rate and live on anchor.nila.land since 8 December (release anchor-v0.3.0). Polygon book on Stellar: OPEN. A mint and a redemption traced to a Reflector entry: OPEN.
+**B — Tranches, Reflector, SEP-38.** Junior and senior run on mainnet; senior is a guarantee pool (23 November). fx_pool prices mint and redemption off Reflector since 27 November, with a 15-minute staleness guard, a 3 % circuit breaker, and the attester's FBIL fix only as fallback. SEP-38 `/info` and `/prices` are built from fx_pool's rate and live on anchor.nila.land since 8 December (release anchor-v0.3.0). Polygon book on Stellar: the members' book is moved (row 10); the GroundUp book is OPEN. A mint and a redemption traced to a Reflector entry: OPEN.
 
 **C — Ramp safety.** On-chain dispute path for cash offers (`fx_pool.dispute_offer`, `resolve_dispute` by the union's 2-of-3 board). Escrows expire after 7 days. `max_scan` raised to ₹5,00,000 by the trust's 3-of-5. 48-hour upgrade timelock on every contract since 6 November. A full SEP-24 withdrawal was completed on 9 November (T1 record).
 
@@ -61,7 +61,7 @@ Total ₹151,654. Every loan draws against an attested crop agreement (food toke
 | 7 | Junior-first funding and refill | Built and tested; refill shows from the first repayments (Feb 2027) | upgrade rehearsal S3 |
 | 8 | Reflector rate, staleness guard, fix override | Done | [d4ae5d32…](https://stellar.expert/explorer/public/tx/d4ae5d3254e3651e53d47b2a485f8b65c9abcdf1b86b86bfad3724f294e7476d) |
 | 9 | SEP-38 quotes from Reflector | Live on anchor.nila.land, 8 Dec (anchor-v0.3.0) | nila-anchor PR #11, release anchor-v0.3.0 |
-| 10 | Polygon book on Stellar | Changed (see below); OPEN | OPEN |
+| 10 | Polygon book on Stellar | Members' book moved; GroundUp book (₹8,01,759, senior tranche on Polygon) OPEN | Polygon, 8 Dec: junior pool 0.1 nIN, treasury and rainy-day fund 0, lent 0; ₹2,99,637 nIN sent to 0x…dEaD. Stellar: ₹1,09,727 cash counted at the union = `fx_pool.cash_at_hand`, 8 Dec |
 | 11 | Mint and redemption traced to Reflector | OPEN | OPEN |
 | 16 | Board dispute path | Done (27 Nov upgrade) | `fx_pool.dispute_offer` / `resolve_dispute` |
 | 17 | Per-transaction cap raised | Done: ₹5,00,000 | [aa623395…](https://stellar.expert/explorer/public/tx/aa62339555f5ca0fad52d91dec3ffcc9d404a7d399b8f15ee6a39e11a8d236f0) |
@@ -82,6 +82,6 @@ Total ₹151,654. Every loan draws against an attested crop agreement (food toke
 
 ## Open before submission
 
-- Row 10: the cash counted at the union, booked on Stellar.
+- Row 10: whether the GroundUp book (₹8,01,759 on Polygon) moves to Stellar within T2.
 - A mint and a redemption at the Reflector rate (row 11): one LP Bring and one Collect, traced the same day (`scripts/reflector_trace.py`).
 - Release the one-chain-down fix (rows 25–26).

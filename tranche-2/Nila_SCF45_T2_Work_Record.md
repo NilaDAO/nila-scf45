@@ -6,7 +6,7 @@ DRAFT, 7 December 2026 · @NilaDAO · gaps marked **OPEN**
 
 **A — USDC from EVM chains by CCTP.** **OPEN.** nila.land/invest is built and moves an investor's USDC from Polygon to their own Stellar account by Circle's CCTP V2. It burns with `depositForBurnWithHook` to domain 27, addressed to Circle's `CctpForwarder` (`CBZL2…DF5T`), and finishes with `mint_and_forward` on Stellar, signed in the investor's wallet. No Nila server is involved. The senior-capital entry path is written end to end: [SENIOR_GUARANTEE_POOL.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/SENIOR_GUARANTEE_POOL.md). The mainnet transfer and its hashes come with the first senior deposit (planned ≈ 4,740 USDC). Burn, mint and deposit hashes: OPEN.
 
-**B — Tranches, Reflector, SEP-38.** Junior and senior run on mainnet; senior is a guarantee pool (23 November). fx_pool prices mint and redemption off Reflector since 27 November, with a 15-minute staleness guard, a 3 % circuit breaker, and the attester's FBIL fix only as fallback. SEP-38 `/info` and `/prices` are built from fx_pool's rate; deploy: OPEN. Polygon book on Stellar: OPEN. A mint and a redemption traced to a Reflector entry: OPEN.
+**B — Tranches, Reflector, SEP-38.** Junior and senior run on mainnet; senior is a guarantee pool (23 November). fx_pool prices mint and redemption off Reflector since 27 November, with a 15-minute staleness guard, a 3 % circuit breaker, and the attester's FBIL fix only as fallback. SEP-38 `/info` and `/prices` are built from fx_pool's rate and live on anchor.nila.land since 8 December (release anchor-v0.3.0). Polygon book on Stellar: OPEN. A mint and a redemption traced to a Reflector entry: OPEN.
 
 **C — Ramp safety.** On-chain dispute path for cash offers (`fx_pool.dispute_offer`, `resolve_dispute` by the union's 2-of-3 board). Escrows expire after 7 days. `max_scan` raised to ₹5,00,000 by the trust's 3-of-5. 48-hour upgrade timelock on every contract since 6 November. A full SEP-24 withdrawal was completed on 9 November (T1 record).
 
@@ -60,7 +60,7 @@ Total ₹151,654. Every loan draws against an attested crop agreement (food toke
 | 2 | Senior-capital entry path | Done | [SENIOR_GUARANTEE_POOL.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/SENIOR_GUARANTEE_POOL.md) |
 | 7 | Junior-first funding and refill | Built and tested; refill shows from the first repayments (Feb 2027) | upgrade rehearsal S3 |
 | 8 | Reflector rate, staleness guard, fix override | Done | [d4ae5d32…](https://stellar.expert/explorer/public/tx/d4ae5d3254e3651e53d47b2a485f8b65c9abcdf1b86b86bfad3724f294e7476d) |
-| 9 | SEP-38 quotes from Reflector | Built, merged (nila-anchor PR #11); anchor redeploy OPEN | nila-anchor PR #11 |
+| 9 | SEP-38 quotes from Reflector | Live on anchor.nila.land, 8 Dec (anchor-v0.3.0) | nila-anchor PR #11, release anchor-v0.3.0 |
 | 10 | Polygon book on Stellar | Changed (see below); OPEN | OPEN |
 | 11 | Mint and redemption traced to Reflector | OPEN | OPEN |
 | 16 | Board dispute path | Done (27 Nov upgrade) | `fx_pool.dispute_offer` / `resolve_dispute` |
@@ -83,6 +83,5 @@ Total ₹151,654. Every loan draws against an attested crop agreement (food toke
 ## Open before submission
 
 - The CCTP transfer and the senior deposit (rows 1, 3, 10): needs the investor's Ledger account, `set_investor` and `set_cap` (3-of-5).
-- SEP-38 deploy (row 9): PR #11 merged 8 Dec; redeploy the anchor.
 - A mint and a redemption at the Reflector rate (row 11): one LP Bring and one Collect, traced the same day (`scripts/reflector_trace.py`).
 - Release the one-chain-down fix (rows 25–26).

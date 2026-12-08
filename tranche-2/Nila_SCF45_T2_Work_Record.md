@@ -12,7 +12,7 @@ DRAFT, 7 December 2026 · @NilaDAO · gaps marked **OPEN**
 
 **D — Threat model and monitoring.** [THREAT_MODEL.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/THREAT_MODEL.md), [ALERTS.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/ALERTS.md) (rules live at indexer.nila.land), and [EVENT_SCHEMA.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/EVENT_SCHEMA.md). The event indexer at indexer.nila.land keeps every Nila contract event past the RPC's 7 days, plus the full Polygon history.
 
-**E — One chain down.** The app was checked with Polygon or Stellar refused or hanging (7 December, demo mirror of mainnet). One bug was found and fixed: a Stellar title holder waited on Polygon. One known limit remains: with Stellar refused, Assets does not name the failed read. Fix release: OPEN.
+**E — One chain down.** The app was checked with Polygon or Stellar refused or hanging (7 December, demo mirror of mainnet). Two bugs were found and fixed: a Stellar title holder waited on Polygon; with Stellar refused, Assets fell back to the loader in a loop and showed no failed read. Now a failed read stays named while it retries, and the total shows "…", never ₹0. Fix release: OPEN.
 
 **Window 2.** 13 crop loans drawn on Stellar mainnet from 4 to 6 December: ₹151,654 cash to 10 borrowers.
 
@@ -82,7 +82,7 @@ Total ₹151,654. Every loan draws against an attested crop agreement (food toke
 
 ## Open before submission
 
-- The CCTP transfer and the senior deposit (rows 1, 3, 10): needs the investor's Ledger account, `set_investor` and `set_cap` (3-of-5), and the senior split upgrade (nila-soroban PR #32).
+- The CCTP transfer and the senior deposit (rows 1, 3, 10): needs the investor's Ledger account, `set_investor` and `set_cap` (3-of-5).
 - SEP-38 deploy (row 9): merge nila-anchor PR #11, then redeploy the anchor.
 - A mint and a redemption at the Reflector rate (row 11): one LP Bring and one Collect, traced the same day (`scripts/reflector_trace.py`).
 - Release the one-chain-down fix (rows 25–26).

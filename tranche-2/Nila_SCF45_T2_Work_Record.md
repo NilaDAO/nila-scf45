@@ -4,7 +4,7 @@ DRAFT, 7 December 2026 · @NilaDAO · gaps marked **OPEN**
 
 ## Summary
 
-**A — USDC from EVM chains by CCTP.** **OPEN.** nila.land/invest is built and moves an investor's USDC from Polygon to their own Stellar account by Circle's CCTP V2. It burns with `depositForBurnWithHook` to domain 27, addressed to Circle's `CctpForwarder` (`CBZL2…DF5T`), and finishes with `mint_and_forward` on Stellar, signed in the investor's wallet. No Nila server is involved. The senior-capital entry path is written end to end: [SENIOR_GUARANTEE_POOL.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/SENIOR_GUARANTEE_POOL.md). The mainnet transfer and its hashes come with the first senior deposit (planned ≈ 4,740 USDC). Burn, mint and deposit hashes: OPEN.
+**A — USDC from EVM chains by CCTP.** **Done (8 December).** nila.land/unions moves an investor's USDC from Polygon to their own Stellar account by Circle's CCTP V2. It burns with `depositForBurnWithHook` to domain 27, addressed to Circle's `CctpForwarder` (`CBZL2…DF5T`), and finishes with `mint_and_forward` on Stellar, signed in the investor's wallet. A Ledger cannot sign that call (too large), so the page then sends it from a one-time key the Ledger funds with 3 XLM and merges back; the USDC still goes only to the account named at the burn. No Nila server is involved. The senior-capital entry path is written end to end: [SENIOR_GUARANTEE_POOL.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/SENIOR_GUARANTEE_POOL.md). Two mainnet transfers on 8 December, Polygon → Stellar, fee 0: 0.25 USDC (burn [0x82492659…](https://polygonscan.com/tx/0x824926596f6dcb0a223d3dc5e1dbb3969f430316535f30b3013e33359f05e2dd), mint [88e3c6bf48…](https://stellar.expert/explorer/public/tx/88e3c6bf488d1e7c9a8ccc4835e595d9ed8f1d63f45ba79a551b29bb22f9407e)) and 1 USDC (burn [0x5916b409…](https://polygonscan.com/tx/0x5916b40938db699147547b61ae474a9392d06fb146e980e86380163c55f4e4f1), mint [8981784b68…](https://stellar.expert/explorer/public/tx/8981784b680eab0380b50f6ff2a191a6fa7dadd421fe01082849525b9a3f04eb)). The investor was accepted on senior (`set_investor`, offshore) and the cap set to 5,000 USDC by the trust's 3-of-5; the first senior deposit, 1 USDC, is [561fb34008…](https://stellar.expert/explorer/public/tx/561fb3400872efd8b35347ce595e0a2a4faf958793d8fff795c06060822faabb). The Polygon senior book itself (≈ 4,740 USDC) moves the same way next.
 
 **B — Tranches, Reflector, SEP-38.** Junior and senior run on mainnet; senior is a guarantee pool (23 November). fx_pool prices mint and redemption off Reflector since 27 November, with a 15-minute staleness guard, a 3 % circuit breaker, and the attester's FBIL fix only as fallback. SEP-38 `/info` and `/prices` are built from fx_pool's rate and live on anchor.nila.land since 8 December (release anchor-v0.3.0). Polygon book on Stellar: OPEN. A mint and a redemption traced to a Reflector entry: OPEN.
 
@@ -56,7 +56,7 @@ Total ₹151,654. Every loan draws against an attested crop agreement (food toke
 
 | # | Commitment | Status | Evidence |
 | --- | --- | --- | --- |
-| 1, 3 | USDC EVM → Stellar by CCTP; a completed mainnet transfer | Built (nila.land/invest); transfer OPEN | burn · mint · deposit: OPEN |
+| 1, 3 | USDC EVM → Stellar by CCTP; a completed mainnet transfer | Done, 8 Dec (nila.land/unions) | burn [0x5916b409…](https://polygonscan.com/tx/0x5916b40938db699147547b61ae474a9392d06fb146e980e86380163c55f4e4f1) · mint [8981784b68…](https://stellar.expert/explorer/public/tx/8981784b680eab0380b50f6ff2a191a6fa7dadd421fe01082849525b9a3f04eb) · deposit [561fb34008…](https://stellar.expert/explorer/public/tx/561fb3400872efd8b35347ce595e0a2a4faf958793d8fff795c06060822faabb) |
 | 2 | Senior-capital entry path | Done | [SENIOR_GUARANTEE_POOL.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/SENIOR_GUARANTEE_POOL.md) |
 | 7 | Junior-first funding and refill | Built and tested; refill shows from the first repayments (Feb 2027) | upgrade rehearsal S3 |
 | 8 | Reflector rate, staleness guard, fix override | Done | [d4ae5d32…](https://stellar.expert/explorer/public/tx/d4ae5d3254e3651e53d47b2a485f8b65c9abcdf1b86b86bfad3724f294e7476d) |
@@ -82,6 +82,6 @@ Total ₹151,654. Every loan draws against an attested crop agreement (food toke
 
 ## Open before submission
 
-- The CCTP transfer and the senior deposit (rows 1, 3, 10): needs the investor's Ledger account, `set_investor` and `set_cap` (3-of-5).
+- The Polygon senior book (≈ 4,740 USDC) by the same CCTP route into senior (row 10).
 - A mint and a redemption at the Reflector rate (row 11): one LP Bring and one Collect, traced the same day (`scripts/reflector_trace.py`).
 - Release the one-chain-down fix (rows 25–26).

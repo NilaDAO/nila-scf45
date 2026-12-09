@@ -8,3 +8,15 @@ TRACED: the accept's rate is Reflector CBKGPWGKSKZF52CFHMTRR23TBWTPMRDIYZ4O2P5VS
 slot 1796826000 = 2026-12-09 14:20:00 UTC; accept 1796826205 = 14:23:25 UTC
 confirm (paid at the desk) https://stellar.expert/explorer/public/tx/d8442232b1d0e7ff01c157985df96944b454f2410216df5fa97ff54c29b6de96  14:24:00 UTC
 Collect ₹4,100 for 44.2901547 USDC; quote d6b53ffa-72c7-4c00-abaf-08de605eb628; SEP-24 d93a9f08-4873-4356-9864-62fa25efda33
+
+SCF #45 T2 row 11: Bring accept on mainnet traced to Reflector (run 2026-12-09)
+
+accept   https://stellar.expert/explorer/public/tx/0401755840b10a840f01ba1ce50c702664130d3088a0517f4bc0d92dca41be9c  ledger 65907698  at 1796829745
+rate     92.5797735 INR per USD (inr_per_usd 925797735)
+slot 1796829600: Reflector 1080149542082 USD/INR (1e14) → 925797735  ← this one
+TRACED: the accept's rate is Reflector CBKGPWGKSKZF52CFHMTRR23TBWTPMRDIYZ4O2P5VS65BMHYH4DXMCJZC INR at 1796829600, 145 s before the accept
+
+slot 1796829600 = 2026-12-09 15:20:00 UTC; accept 1796829745 = 15:22:25 UTC
+post https://stellar.expert/explorer/public/tx/7ee1fe6d29914a4601bc5524c4bb6473089fd605a28cd5873c5f1cd17104d76b  15:21:35 UTC
+confirm (cash received at the desk) https://stellar.expert/explorer/public/tx/3261db622a6b873d6b022720d15b998794f8d05eb577b9197b763063fb4a021e  15:24:55 UTC
+Bring ₹13,263 for 143.2602338 USDC back to the LP (its Collect position closed but 0.0111736 USDC); quote 4b53f9d0-a7b8-420d-8da1-8992687928c2; SEP-24 c9ecb6f3-d0c5-4b98-9da0-c14d5f86821f

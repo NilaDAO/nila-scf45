@@ -1,0 +1,10 @@
+SCF #45 T2 row 11: Collect accept on mainnet traced to Reflector (run 2026-12-09, nila-anchor scripts/reflector_trace.py)
+
+accept   https://stellar.expert/explorer/public/tx/9d466451a057746c52e96a29a25eb79f429b3cceda996bde724d9363eb854e75  ledger 65906990  at 1796826205
+rate     92.5713631 INR per USD (inr_per_usd 925713631)
+slot 1796826000: Reflector 1080247677428 USD/INR (1e14) → 925713631  ← this one
+TRACED: the accept's rate is Reflector CBKGPWGKSKZF52CFHMTRR23TBWTPMRDIYZ4O2P5VS65BMHYH4DXMCJZC INR at 1796826000, 205 s before the accept
+
+slot 1796826000 = 2026-12-09 14:20:00 UTC; accept 1796826205 = 14:23:25 UTC
+confirm (paid at the desk) https://stellar.expert/explorer/public/tx/d8442232b1d0e7ff01c157985df96944b454f2410216df5fa97ff54c29b6de96  14:24:00 UTC
+Collect ₹4,100 for 44.2901547 USDC; quote d6b53ffa-72c7-4c00-abaf-08de605eb628; SEP-24 d93a9f08-4873-4356-9864-62fa25efda33

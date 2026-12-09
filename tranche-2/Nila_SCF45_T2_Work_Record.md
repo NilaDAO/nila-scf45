@@ -1,6 +1,6 @@
 # Nila — SCF #45 Tranche 2 Work Record
 
-DRAFT, 8 December 2026 · @NilaDAO · gaps marked **OPEN**
+DRAFT, 9 December 2026 · @NilaDAO · gaps marked **OPEN**
 
 ## Summary
 
@@ -62,12 +62,12 @@ Total ₹151,654. Every loan draws against an attested crop agreement (food toke
 | 8 | Reflector rate, staleness guard, fix override | Done | [d4ae5d32…](https://stellar.expert/explorer/public/tx/d4ae5d3254e3651e53d47b2a485f8b65c9abcdf1b86b86bfad3724f294e7476d) |
 | 9 | SEP-38 quotes from Reflector | Live on anchor.nila.land, 8 Dec (anchor-v0.3.0) | nila-anchor PR #11, release anchor-v0.3.0 |
 | 10 | Polygon book on Stellar | Members' book moved; GroundUp book (₹8,01,759, senior tranche on Polygon) OPEN | Polygon, 8 Dec: junior pool 0.1 nIN, treasury and rainy-day fund 0, lent 0; ₹2,99,637 nIN sent to 0x…dEaD. Stellar: ₹1,09,727 cash counted at the union = `fx_pool.cash_at_hand`, 8 Dec |
-| 11 | Mint and redemption traced to Reflector | OPEN | OPEN |
+| 11 | Mint and redemption traced to Reflector | Done, 9 Dec, as an LP Collect (change 7): ₹4,100 for 44.29 USDC at 92.5713631 INR/USD = Reflector INR slot 14:20 UTC, 205 s before the accept | accept [9d466451…](https://stellar.expert/explorer/public/tx/9d466451a057746c52e96a29a25eb79f429b3cceda996bde724d9363eb854e75) · confirm [d8442232…](https://stellar.expert/explorer/public/tx/d8442232b1d0e7ff01c157985df96944b454f2410216df5fa97ff54c29b6de96) · [reflector-trace-2026-12-09.txt](reflector-trace-2026-12-09.txt) |
 | 16 | Board dispute path | Done (27 Nov upgrade) | `fx_pool.dispute_offer` / `resolve_dispute` |
 | 17 | Per-transaction cap raised | Done: ₹5,00,000 | [aa623395…](https://stellar.expert/explorer/public/tx/aa62339555f5ca0fad52d91dec3ffcc9d404a7d399b8f15ee6a39e11a8d236f0) |
 | 22 | Threat model | Done | [THREAT_MODEL.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/THREAT_MODEL.md) |
 | 23, 24 | Monitoring and alert rules | Done | indexer.nila.land, [ALERTS.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/ALERTS.md) |
-| 25, 26 | Both-chain views degrade gracefully | Checked; two fixes to release (OPEN) | chain-down run, 7 Dec |
+| 25, 26 | Both-chain views degrade gracefully | Done: checked 7 Dec; the two fixes live in the app since 9 Dec (v0.5.21) | chain-down run, 7 Dec; nila-pwa release [pwa-v0.5.21](https://github.com/NilaDAO/nila-pwa/tree/pwa-v0.5.21) |
 | 27 | Event schema and indexer | Done | [EVENT_SCHEMA.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/EVENT_SCHEMA.md), indexer.nila.land |
 | 28 | Second disbursement window | Done: 13 loans | table above |
 
@@ -80,8 +80,8 @@ Total ₹151,654. Every loan draws against an attested crop agreement (food toke
 5. **CCTP mints into the investor's own account** through Circle's forwarder. The senior deposit is a second, separate call by the investor.
 6. **Assist-mode members** hold a device key, not a Privy wallet. Privy is only for leaders and self-mode members.
 
+7. **No nIN mint and redemption for the FX leg (row 11).** For compliance reasons nIN is no longer minted or redeemed against USDC; it is used only to pay out vouchers. The FX contract's Reflector-priced swap is the LP position: a Collect pays USDC against cash counted at the union, and a Bring the reverse. The row 11 measure is therefore an LP Collect whose rate traces to a Reflector ledger entry.
+
 ## Open before submission
 
 - Row 10: whether the GroundUp book (₹8,01,759 on Polygon) moves to Stellar within T2.
-- A mint and a redemption at the Reflector rate (row 11): one LP Bring and one Collect, traced the same day (`scripts/reflector_trace.py`).
-- Release the one-chain-down fix (rows 25–26).

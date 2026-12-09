@@ -1,6 +1,6 @@
 # Nila — SCF #45 Tranche 2 Work Record
 
-DRAFT, 9 December 2026 · @NilaDAO · gaps marked **OPEN**
+9 December 2026 · @NilaDAO
 
 ## Summary
 

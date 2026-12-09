@@ -2,7 +2,8 @@
 
 Nila finances smallholder farmers through their own unions: crop loans and machinery vouchers, booked on Stellar.
 Stellar Community Fund #45 award: $95,000, paid in tranches T0–T3.
-Tranche 1 work record: [tranche-1/](tranche-1/Nila_SCF45_T1_Work_Record.md) ([PDF](tranche-1/Nila_SCF45_T1_Work_Record.pdf)); this page as [PDF](SCF45_Panel_Feedback.pdf).
+Tranche 1 work record: [tranche-1/](tranche-1/Nila_SCF45_T1_Work_Record.md) ([PDF](tranche-1/Nila_SCF45_T1_Work_Record.pdf)).
+Tranche 2 work record: [tranche-2/](tranche-2/Nila_SCF45_T2_Work_Record.md) ([PDF](tranche-2/Nila_SCF45_T2_Work_Record.pdf)); this page as [PDF](SCF45_Panel_Feedback.pdf).
 Code: [NilaDAO/nila-soroban](https://github.com/NilaDAO/nila-soroban) (contracts and tests, mainnet tag [`mainnet-2026-11-06`](https://github.com/NilaDAO/nila-soroban/tree/mainnet-2026-11-06)) · [NilaDAO/nila-pwa](https://github.com/NilaDAO/nila-pwa) (app).
 Live: [pwa.nila.land](https://pwa.nila.land) · [anchor.nila.land/.well-known/stellar.toml](https://anchor.nila.land/.well-known/stellar.toml).
 

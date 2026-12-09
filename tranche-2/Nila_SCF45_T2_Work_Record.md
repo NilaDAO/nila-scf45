@@ -73,7 +73,7 @@ Total ₹151,654. Every loan draws against an attested crop agreement (food toke
 
 ## Changes from the proposal
 
-1. **Handlers and the treasury tier (rows 12–15, 20)** became LP positions (31 October). No handler holds member cash. The union's USDC backs every Bring. Offers have no expiry, so a "treasury tier on timeout" no longer exists.
+1. **Handlers and the treasury tier (rows 12–15, 20)** became LP positions (31 October). No handler holds member cash. The union's USDC backs every Bring. Offers have no expiry, so a "treasury tier on timeout" no longer exists. The full withdrawal that deliverable C asks for is the LP Bring of 9 December (row 11): behind SEP-24, an LP brought ₹13,263 to the union, the leader confirmed the cash, and 143.26 USDC was released to the LP ([accept](https://stellar.expert/explorer/public/tx/0401755840b10a840f01ba1ce50c702664130d3088a0517f4bc0d92dca41be9c) · [confirm](https://stellar.expert/explorer/public/tx/3261db622a6b873d6b022720d15b998794f8d05eb577b9197b763063fb4a021e)).
 2. **The ₹10,000 per-loan limit (row 17)** is kept by the crop plan and the union agreement, not by code. `max_scan` caps a cash scan, now ₹5,00,000.
 3. **The timelock (row 18)** has been on since 6 November, not from T2.
 4. **Senior is a guarantee pool (23 November).** It never lends; it stands behind the voucher part of a default and earns the guarantee fees. So a tranche-by-tranche replay of Polygon's senior lending (row 10) no longer applies. Instead, the Polygon book moves for real: the members' book is already on Stellar, and the senior book arrives as USDC by CCTP (rows 1 and 3) and into junior.

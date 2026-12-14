@@ -1,6 +1,6 @@
 # Nila — SCF #45 Tranche 2 Work Record
 
-9 December 2026 · @NilaDAO
+14 December 2026 · @NilaDAO
 
 ## Summary
 
@@ -14,7 +14,7 @@
 
 **E — One chain down.** The app was checked with Polygon or Stellar refused or hanging (7 December, demo mirror of mainnet). Two bugs were found and fixed: a Stellar title holder waited on Polygon; with Stellar refused, Assets fell back to the loader in a loop and showed no failed read. Now a failed read stays named while it retries, and the total shows "…", never ₹0. Both fixes are live in the app since 9 December (v0.5.21).
 
-**Window 2.** 13 crop loans drawn on Stellar mainnet from 4 to 6 December: ₹151,654 cash to 10 borrowers.
+**Window 2.** 16 crop loans drawn on Stellar mainnet from 4 to 13 December: ₹264,204 cash to 12 borrowers.
 
 ## Contract upgrades and settings on mainnet
 
@@ -49,8 +49,11 @@ Each upgrade was proposed by the trust's 3-of-5 and executed after the 48-hour t
 | 2026-12-06 18:06 | `CDLZI…ONWM` | ₹13,600 | [693f306a…](https://stellar.expert/explorer/public/tx/693f306a5e92b27a5e46a62cd650d3ce0153be170f66fd6df7767092aaaa859d) |
 | 2026-12-06 18:08 | `CBXEE…4YDB` | ₹22,700 | [61cf6947…](https://stellar.expert/explorer/public/tx/61cf694728c25494ec4d4f291032acf184f56c39da114eebe3ed086b16ac5ee8) |
 | 2026-12-06 18:10 | `CBXEE…4YDB` | ₹14,154 | [ffa7b7ed…](https://stellar.expert/explorer/public/tx/ffa7b7ed6982ee0df66dbf1723eed53155d076b53d1846a0ddc46c3b29f27974) |
+| 2026-12-12 14:49 | `CA733…E72Z` | ₹17,250 | [4fbe98b5…](https://stellar.expert/explorer/public/tx/4fbe98b507155e277d7e551eb88254114ae0b81390bb4ab2e52d91f73b912236) |
+| 2026-12-12 14:49 | `CA733…E72Z` | ₹39,900 | [09aa0667…](https://stellar.expert/explorer/public/tx/09aa0667c02ab6ae82fb8ed5cb4f02f1f74205e556c9f09a1c6ccd4df05348f2) |
+| 2026-12-13 07:37 | `CCKMU…GRWW` | ₹55,400 | [39cdebe1…](https://stellar.expert/explorer/public/tx/39cdebe1fa08a02894ed719da7e683f403a564d4c6b87ae3b7f6859537ec76ce) |
 
-Total ₹151,654. Every loan draws against an attested crop agreement (food token) in its crop-calendar window.
+Total ₹264,204. Every loan draws against an attested crop agreement (food token) in its crop-calendar window.
 
 ## Commitments
 
@@ -69,7 +72,7 @@ Total ₹151,654. Every loan draws against an attested crop agreement (food toke
 | 23, 24 | Monitoring and alert rules | Done | indexer.nila.land, [ALERTS.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/ALERTS.md) |
 | 25, 26 | Both-chain views degrade gracefully | Done: checked 7 Dec; the two fixes live in the app since 9 Dec (v0.5.21) | chain-down run, 7 Dec; nila-pwa release [pwa-v0.5.21](https://github.com/NilaDAO/nila-pwa/tree/pwa-v0.5.21) |
 | 27 | Event schema and indexer | Done | [EVENT_SCHEMA.md](https://github.com/NilaDAO/nila-soroban/blob/main/docs/EVENT_SCHEMA.md), indexer.nila.land |
-| 28 | Second disbursement window | Done: 13 loans | table above |
+| 28 | Second disbursement window | Done: 16 loans | table above |
 
 ## Changes from the proposal
 
